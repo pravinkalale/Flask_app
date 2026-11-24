@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css">
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+    
+</head>
+<body>
+    {% include 'nav.html' %}
+    
+    <table class="table table-striped table-bordered table-primary">
+        <tr>
+            <th>Id</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Password</th>
+            <th>Contact</th>
+        </tr>
+
+        {% for i in data %}
+        <tr>
+            <td>{{i[0]}} </td>
+            <td>{{i[1]}} </td>
+            <td>{{i[2]}} </td>
+            <td>{{i[3]}} </td>
+            <td>{{i[4]}} </td>
+        </tr>
+
+        {% endfor %}
+
+
+    </table>
+
+</body>
+</html>
