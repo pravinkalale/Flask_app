@@ -6,4 +6,4 @@ cur=con.cursor()
 cur.execute("Insert into register(name,email,password,contact) values(?,?,?,?)",["Pravin","pk@gmail.com","1234","9960354822"])
 
 con.commit()
-con.close
+con.close()
