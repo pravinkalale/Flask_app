@@ -14,9 +14,6 @@ def regi():
 def about():
     return render_template("about.html")
 
-@app.route("/login")
-def login():
-    return render_template("login.html")
 
 @app.route("/gallary")
 def gallary():
@@ -89,6 +86,40 @@ def profilesave():
         return redirect(url_for("viewdata"))
     else:
         return "something went wrong"
+    
+    
+@app.route("/login")
+def login():
+    return render_template("login.html")
+
+@app.route("/logincheck", methods=["GET","POST"])
+def logincheck():
+    if request.method=="POST":
+        un = request.form["email"]
+        ps = request.form["password"]
+        
+        con= sq.connect("flask.db")
+        cur= con.cursor()
+        cur.execute("select * from register where email =? and password=?",[un,ps])
+        data=cur.fetchall()
+        
+        if data:
+            # return redirect(url_for("dashboard"))
+            return "<script> window.alert('login Successfully');window.location.href='/dashboard';</script>"
+        else:
+            # return redirect(url_for("login"))
+            return "<script> window.alert('login Failed');window.location.href='/login';</script>"
+    
+    else:
+        return "Something went wrong"
+
+@app.route("/dashboard")
+def dashboard():
+    return render_template("dashboard.html")
+
+@app.route("/logout")
+def logout():
+    return redirect(url_for("login"))
 
     
 if __name__=="__main__":
