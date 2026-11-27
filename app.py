@@ -1,6 +1,7 @@
 import sqlite3 as sq 
 from flask import *
 app=Flask(__name__)
+app.secret_key="india@11"
 
 @app.route("/")
 def home():
@@ -104,6 +105,8 @@ def logincheck():
         data=cur.fetchall()
         
         if data:
+            session["username"]=un                #session start
+            
             # return redirect(url_for("dashboard"))
             return "<script> window.alert('login Successfully');window.location.href='/dashboard';</script>"
         else:
@@ -115,12 +118,38 @@ def logincheck():
 
 @app.route("/dashboard")
 def dashboard():
-    return render_template("dashboard.html")
+    if session.get("username") is not None:
+        un = session.get("username")
+        
+        con=sq.connect("flask.db")
+        cur=con.cursor()
+        cur.execute("select * from register where email=?",[un])
+        data=cur.fetchone()
+        
+        return render_template("dashboard.html",data=data)
+    else:
+        return redirect(url_for("login"))
 
 @app.route("/logout")
 def logout():
+    session.pop('session',None)       #session end
     return redirect(url_for("login"))
 
-    
+@app.route("/upload")
+def upload():
+    return render_template("upload.html")
+
+@app.route("/fileupload", methods=["GET","POST"])
+def fileupload():
+    if request.method == "POST":
+        sn = request.files["sign"]
+        sn.save(sn.filename)
+         
+        return "Upload successfully"
+    else:
+        return "Failed"
+         
+         
+  
 if __name__=="__main__":
     app.run(debug=True)

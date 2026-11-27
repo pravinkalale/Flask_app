@@ -12,8 +12,11 @@
 </head>
 <body>
     {% include 'nav.html' %}
-    <h2>Welcome python developer</h2>
+    <h2>Welcome {{session["username"]}} </h2>
     
+    <h3><p> Reg Id: {{data[0]}}</p></h3>
+    <h3><p> Welcome {{data[1]}} Now you are our project members</p></h3>
+
     <a href="/logout" class="btn btn-primary">Logout</a>
 </body>
 </html>
